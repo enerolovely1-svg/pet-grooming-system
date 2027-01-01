@@ -8,3 +8,11 @@ export const ownerSchema = z.object({
 });
 
 export type OwnerInput = z.infer<typeof ownerSchema>;
+export const petSchema = z.object({
+  owner_id: z.number().int().positive(),
+  name: z.string().trim().min(1, "Pet name is required").max(50),
+  species: z.string().trim().min(1, "Species is required").max(30),
+  breed: z.string().trim().min(1, "Breed is required").max(50),
+});
+
+export type PetInput = z.infer<typeof petSchema>;

@@ -10,3 +10,10 @@ export interface ErrorResponse {
   message: string;
   errors?: Record<string, string>;
 }
+export interface Pet extends RowDataPacket {
+  pet_id: number;
+  owner_id: number;
+  name: string;
+  species: string;
+  breed: string;
+}

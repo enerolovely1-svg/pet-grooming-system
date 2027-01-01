@@ -3,7 +3,7 @@ import type { ResultSetHeader } from "mysql2";
 import { db } from "../db";
 import { HttpError } from "../errors";
 import { idSchema, ownerSchema, type OwnerInput } from "../schemas";
-import type { Owner } from "../types";
+import type { Owner, Pet } from "../types";
 
 export const ownersRouter = Router();
 
@@ -28,10 +28,14 @@ ownersRouter.get("/", async (req, res) => {
   res.json(rows);
 });
 
-// READ one owner
+// READ one owner and their pets
 ownersRouter.get("/:id", async (req, res) => {
-  const id = idSchema.parse(req.params.id);
-  res.json(await findOwner(id));
+  const owner = await findOwner(idSchema.parse(req.params.id));
+  const [pets] = await db.query<Pet[]>(
+    "SELECT * FROM pets WHERE owner_id = ? ORDER BY name",
+    [owner.owner_id]
+  );
+  res.json({ ...owner, pets });
 });
 
 // CREATE an owner
